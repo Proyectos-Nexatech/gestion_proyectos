@@ -296,7 +296,9 @@ export default function ReportesPage() {
               required
             >
               <option value="" disabled>Seleccione la actividad...</option>
-              {actividades.map(a => (
+              {actividades
+                .filter(a => getAvanceAcumulado(a.id) < a.cantidad_total_meta)
+                .map(a => (
                 <option key={a.id} value={a.id}>[{a.codigo}] {a.nombre_actividad}</option>
               ))}
             </select>
